@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101a22"/><stop offset="1" stop-color="#05090d"/></linearGradient>
+    <linearGradient id="sky1" x2="0" y2="1"><stop stop-color="#4a7a91"/><stop offset="1" stop-color="#d49c72"/></linearGradient>
+    <linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#547e91"/><stop offset="1" stop-color="#d7b884"/></linearGradient>
+    <linearGradient id="sky3" x2="0" y2="1"><stop stop-color="#294f59"/><stop offset="1" stop-color="#9d9875"/></linearGradient>
+    <linearGradient id="sky4" x2="0" y2="1"><stop stop-color="#607e82"/><stop offset="1" stop-color="#d8a576"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".35"/></filter>
+    <g id="tree"><path d="M0 0v62" stroke="#273d38" stroke-width="9"/><path d="M-30 22 0-35l30 57M-25 0 0-48 25 0" fill="#29463d"/></g>
+  </defs>
+  <rect width="1280" height="720" rx="30" fill="url(#bg)"/>
+  <text x="56" y="67" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="2">CAMERATV</text>
+  <text x="1222" y="66" fill="#9fb0b9" text-anchor="end" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">4 CAMERAS</text>
+  <g filter="url(#shadow)">
+    <g transform="translate(50 100)">
+      <rect width="575" height="265" rx="18" fill="#131b20" stroke="#3d6c58" stroke-width="3"/>
+      <g><rect x="4" y="4" width="567" height="257" rx="15" fill="url(#sky1)"/><path d="M4 160 150 107l115 34 123-67 183 82v99H4Z" fill="#4b6155"/><path d="M4 201 150 158l140 38 100-50 181 38v77H4Z" fill="#293d37"/><path d="M4 231h567v30H4Z" fill="#202c2a"/><path d="M100 150v111M180 133v128M260 153v108M340 115v146M420 135v126M500 148v113" stroke="#b8a17b" stroke-width="5" opacity=".6"/><use href="#tree" x="57" y="149"/><use href="#tree" x="518" y="132"/></g>
+      <rect x="18" y="18" width="14" height="14" rx="7" fill="#49df91"/><text x="42" y="31" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">LIVE</text>
+      <text x="24" y="238" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="600">Front Gate</text>
+    </g>
+    <g transform="translate(655 100)">
+      <rect width="575" height="265" rx="18" fill="#131b20"/><rect x="4" y="4" width="567" height="257" rx="15" fill="url(#sky2)"/><path d="M4 147 148 109l133 35 116-62 174 75v104H4Z" fill="#687258"/><path d="M4 193 140 154l152 38 123-45 156 44v70H4Z" fill="#38483a"/><path d="m190 161 62-58 63 58v67H190Z" fill="#c4a576"/><path d="m178 163 74-72 76 72" fill="none" stroke="#594d40" stroke-width="12"/><rect x="241" y="183" width="26" height="45" fill="#5c5040"/><use href="#tree" x="85" y="143"/><use href="#tree" x="502" y="133"/><rect x="18" y="18" width="14" height="14" rx="7" fill="#49df91"/><text x="42" y="31" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">LIVE</text><text x="24" y="238" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="600">Driveway</text>
+    </g>
+    <g transform="translate(50 395)">
+      <rect width="575" height="265" rx="18" fill="#131b20"/><rect x="4" y="4" width="567" height="257" rx="15" fill="url(#sky3)"/><path d="M4 150 164 92l147 68 115-54 145 54v101H4Z" fill="#405c4b"/><path d="M4 199 152 143l151 42 119-29 149 52v53H4Z" fill="#2c4034"/><path d="M70 193h425M116 169v65M218 164v70M332 172v62M447 162v72" stroke="#b49565" stroke-width="8" opacity=".8"/><use href="#tree" x="47" y="148"/><use href="#tree" x="520" y="145"/><rect x="18" y="18" width="14" height="14" rx="7" fill="#49df91"/><text x="42" y="31" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">LIVE</text><text x="24" y="238" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="600">Side Entrance</text>
+    </g>
+    <g transform="translate(655 395)">
+      <rect width="575" height="265" rx="18" fill="#131b20"/><rect x="4" y="4" width="567" height="257" rx="15" fill="url(#sky4)"/><path d="M4 160 150 115l130 44 112-65 179 85v82H4Z" fill="#53664b"/><path d="M4 210 172 162l140 31 122-48 137 47v69H4Z" fill="#344537"/><path d="M165 260v-88l70-52 75 52v88" fill="#8c7858"/><path d="m154 176 81-67 86 67" fill="none" stroke="#554c3d" stroke-width="14"/><use href="#tree" x="76" y="150"/><use href="#tree" x="493" y="145"/><rect x="18" y="18" width="14" height="14" rx="7" fill="#49df91"/><text x="42" y="31" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">LIVE</text><text x="24" y="238" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="600">Backyard</text>
+    </g>
+  </g>
+</svg>

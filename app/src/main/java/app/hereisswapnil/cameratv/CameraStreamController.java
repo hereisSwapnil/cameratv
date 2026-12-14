@@ -163,6 +163,9 @@ public class CameraStreamController {
     private void connectStream() {
         if (isDestroyed) return;
         try {
+            // Tear down the previous RTSP session before retrying. Replacing a live
+            // source directly can leave sockets or the TV's hardware decoder wedged.
+            player.stop();
             RtspMediaSource source = new RtspMediaSource.Factory()
                     .setForceUseRtpTcp(true)
                     .setTimeoutMs(6000)
@@ -278,13 +281,14 @@ public class CameraStreamController {
     }
 
     private void checkStreamHealth() {
-        if (isErrorOrStall || !player.isPlaying()) {
+        if (isErrorOrStall) {
             return;
         }
 
         int state = player.getPlaybackState();
 
-        // 1. Stuck in buffering for > 8 seconds
+        // Buffering makes isPlaying() false, so inspect this before checking whether
+        // playback is advancing. Otherwise a stream can buffer forever undetected.
         if (state == Player.STATE_BUFFERING) {
             bufferingCount++;
             if (bufferingCount >= STALL_BUFFERING_THRESHOLD_TICKS) {
@@ -296,8 +300,9 @@ public class CameraStreamController {
             bufferingCount = 0;
         }
 
-        // 2. Supposed to be playing, but position/frames are frozen for > 6 seconds
-        if (state == Player.STATE_READY && hasRenderedFirstFrame) {
+        // Only check a ready stream while playback is requested; lifecycle pauses
+        // should not be reported as camera failures.
+        if (state == Player.STATE_READY && player.getPlayWhenReady() && hasRenderedFirstFrame) {
             long currentPos = player.getCurrentPosition();
             if (currentPos != C.TIME_UNSET && currentPos == lastPosition) {
                 stuckPositionCount++;

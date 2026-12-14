@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101a22"/><stop offset="1" stop-color="#05090d"/></linearGradient>
+    <linearGradient id="scene" x2="0" y2="1"><stop stop-color="#3e7384"/><stop offset=".56" stop-color="#d8aa7b"/><stop offset="1" stop-color="#514c3d"/></linearGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".48"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" rx="30" fill="url(#bg)"/>
+  <rect x="32" y="32" width="1216" height="656" rx="22" fill="url(#scene)"/>
+  <path d="M32 390 213 250l137 92 176-130 170 125 190-102 362 159v294H32Z" fill="#4c6252"/>
+  <path d="M32 490 219 382l187 76 191-78 171 67 213-93 235 115v219H32Z" fill="#35483b"/>
+  <path d="M32 592 310 507l188 55 188-91 221 78 197-51 112 45v145H32Z" fill="#25352d"/>
+  <path d="M212 423v265M320 378v310M428 443v245M536 344v344M644 392v296M752 409v279M860 371v317M968 414v274M1076 380v308" stroke="#c2a477" stroke-width="8" opacity=".5"/>
+  <g fill="#243d33"><path d="m90 368 57-120 58 120M102 326l45-101 48 101"/><path d="m1020 355 58-135 57 135M1030 306l48-110 47 110"/></g>
+  <rect x="32" y="32" width="1216" height="656" rx="22" fill="url(#shade)"/>
+  <rect x="64" y="62" width="14" height="14" rx="7" fill="#49df91"/><text x="91" y="77" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1">LIVE · FRONT GATE</text>
+  <text x="80" y="620" fill="#fff" font-family="Arial,sans-serif" font-size="36" font-weight="700">Front Gate</text>
+  <text x="80" y="657" fill="#c9d2d6" font-family="Arial,sans-serif" font-size="18">OK  Audio off     ◀ ▶  Change camera     BACK  Exit</text>
+</svg>
