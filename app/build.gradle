@@ -2,6 +2,19 @@ plugins {
     id 'com.android.application'
 }
 
+def releaseSigningPropertiesFile = rootProject.file('key.properties')
+def releaseSigningProperties = new Properties()
+if (releaseSigningPropertiesFile.isFile()) {
+    releaseSigningPropertiesFile.withInputStream { stream ->
+        releaseSigningProperties.load(stream)
+    }
+}
+def releaseSigningPropertyNames = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword']
+def hasReleaseSigningProperties = releaseSigningPropertyNames.every { name ->
+    def value = releaseSigningProperties.getProperty(name)
+    value != null && !value.trim().isEmpty()
+}
+
 android {
     namespace 'app.hereisswapnil.cameratv'
     compileSdk 34
@@ -14,16 +27,54 @@ android {
         versionName '1.0.0'
     }
 
+    signingConfigs {
+        release {
+            if (hasReleaseSigningProperties) {
+                storeFile = rootProject.file(releaseSigningProperties.getProperty('storeFile'))
+                storePassword = releaseSigningProperties.getProperty('storePassword')
+                keyAlias = releaseSigningProperties.getProperty('keyAlias')
+                keyPassword = releaseSigningProperties.getProperty('keyPassword')
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def verifyReleaseSigning = tasks.register('verifyReleaseSigning') {
+    doLast {
+        if (!releaseSigningPropertiesFile.isFile()) {
+            throw new GradleException('Release signing is not configured. Copy key.properties.example to key.properties and enter the keystore details.')
+        }
+
+        def missingProperties = releaseSigningPropertyNames.findAll { name ->
+            def value = releaseSigningProperties.getProperty(name)
+            value == null || value.trim().isEmpty()
+        }
+        if (!missingProperties.isEmpty()) {
+            throw new GradleException("Release signing is missing properties: ${missingProperties.join(', ')}")
+        }
+
+        File releaseKeystore = rootProject.file(releaseSigningProperties.getProperty('storeFile'))
+        if (!releaseKeystore.isFile()) {
+            throw new GradleException("Release keystore does not exist: ${releaseKeystore}")
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name == 'assembleRelease' || name == 'bundleRelease') {
+        dependsOn(verifyReleaseSigning)
     }
 }
 

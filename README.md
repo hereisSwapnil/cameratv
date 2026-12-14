@@ -50,6 +50,8 @@ Keep `cameras.json` private; it is ignored by Git. Connect the TV with ADB, then
 
 To apply later config edits without restarting the app, run `./scripts/push_cameras.sh`.
 
+For a signed release build, copy `key.properties.example` to `key.properties` and use your private keystore details. Keep both out of Git.
+
 ## Remote controls
 
 - **D-pad:** move between cameras

@@ -11,6 +11,8 @@ secrets/
 .env
 *.local
 !cameras.sample.json
+key.properties
+cameratv-signing.properties
 
 # ==========================================
 # Android & Gradle Build Artifacts

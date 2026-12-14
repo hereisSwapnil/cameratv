@@ -1,0 +1,4 @@
+storeFile=keys/cameratv-release.jks
+storePassword=replace_with_your_keystore_password
+keyAlias=cameratv
+keyPassword=replace_with_your_key_password
