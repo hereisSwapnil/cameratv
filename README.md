@@ -8,16 +8,10 @@
   A simple multi-camera viewer with remote navigation and automatic reconnects.
 </div>
 
-## Screenshots
-
-These are illustrative mockups with fictional camera names and visuals, not live camera feeds.
+## Screenshot
 
 <p align="center">
-  <img src="assets/screenshots/camera-grid.svg" alt="Illustrative CameraTV four-camera grid" width="720" />
-</p>
-
-<p align="center">
-  <img src="assets/screenshots/camera-focus.svg" alt="Illustrative CameraTV focused camera view" width="720" />
+  <img src="assets/screenshots/cameratv-grid.png" alt="CameraTV showing four camera feeds in a 2×2 grid" width="900" />
 </p>
 
 ## Configure cameras
